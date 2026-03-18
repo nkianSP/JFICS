@@ -1,0 +1,70 @@
+
+name: "JFICS Full Validation"
+
+on:
+  pull_request:
+    branches:
+      - UAT  # Only run when merging into UAT
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+jobs:
+  validate-deployment:
+    if: startsWith(github.head_ref, 'feature/')  # Only run if the source branch starts with 'feature/'
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Check out code (fetches latest changes)
+      - name: Check out repository
+        uses: actions/checkout@v2
+
+      # 2. Set up Salesforce CLI
+      - name: Set up Salesforce CLI
+        uses: sfdx-actions/setup-sfdx@v1
+
+      # 3. Recreate the private key file from GitHub Secrets
+      - name: Create server.key
+        run: echo "${{ secrets.SALESFORCE_SERVER_KEY }}" > server.key
+
+      # 4. Authenticate to Salesforce via JWT
+      - name: Authenticate Org
+        run: |
+          sfdx force:auth:jwt:grant \
+            --client-id ${{ secrets.SALESFORCE_CLIENT_ID }} \
+            --jwt-key-file server.key \
+            --username ${{ secrets.SALESFORCE_USERNAME }} \
+            --instance-url https://onevoicecrm--full.sandbox.my.salesforce.com \
+            --set-default
+
+      # 5. Validate Deployment (Dry Run)
+      - name: Validate Deployment
+        id: validate
+        run: |
+          sf project deploy start \
+            -d force-app \
+            --test-level RunSpecifiedTests --tests AccountHierarchyControllerTest --tests AlienComplementaryHandlerTest --tests CSVFileParserTest \
+            --tests ConvertCSVToRecordsTest --tests FileAttachmentHelperTest --tests FileClassFactoryTest \
+            --tests FileImportControllerTest --tests FileImportSelectorTest --tests FileImportServiceTest --tests FileImportTest \
+            --tests FileImportUtilsTest --tests FileParserFactoryTest --tests FileSelectorTest --tests FileTemplateCustomMetadataSelectorTest \
+            --tests FileUploaderUtilityTest --tests FinancialRecordProcessQueueTest --tests LlyodSyndicateHandlerTest \
+            --tests NAICGroupCodeHandlerTest --tests PayGovHandlerTest --tests PropertyHandlerTest --tests SIMSAccountFieldSyncSchedulerTest \
+            --tests SIMSDecuctionsPostLoadForFlowTest --tests SIMSDecuctionsQueueableTest --tests SIMSDeductionsUIControllerTest \
+            --tests SIMSFinObjReportLinkControllerTest --tests SIMSPostProcessIRISQueueableTest --tests SIMSPostProcessSBBQueueableTest \
+            --tests SIMSPostProcessUpdatesQueueableTest --tests SIMSSendMassEmailsForFlowTest --tests SIMSStagingToAccountSyncBatchTest \
+            --tests STextFileParserTest --tests STextHandlerTest --tests STextProcessRecordQueueTest --tests WaitAndGetRecentContentDocumentTest \
+            --tests STextFileWrapperTest --tests CreateFileAttachmentsActionTest --tests SIMSDeleteStateLicenseTest --tests FileConversionQueueableTest --tests PoolsAssociationHandlerTest \
+            --tests SIMSSplitStxtFileQueueableTest --tests SIMSTextProcessFlowHandlerTest --tests SIMSPostProcessHandlerFactoryTest --tests SIMSDeductionsQueueableTest \
+            --dry-run || echo "DEPLOY_FAILED=true" >> $GITHUB_ENV
+
+      # 6. Fail the workflow if validation failed (prevents merge)
+      - name: Check Deployment Status
+        if: env.DEPLOY_FAILED == 'true'
+        run: |
+          echo "Validation failed. Blocking merge request."
+          exit 1
+
+      # 7. Show deployment result (for logs)
+      - name: Show Org Status
+        run: |
+          sfdx force:org:list
