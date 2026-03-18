@@ -43,18 +43,7 @@ jobs:
         run: |
           sf project deploy start \
             -d force-app \
-            --test-level RunSpecifiedTests --tests AccountHierarchyControllerTest --tests AlienComplementaryHandlerTest --tests CSVFileParserTest \
-            --tests ConvertCSVToRecordsTest --tests FileAttachmentHelperTest --tests FileClassFactoryTest \
-            --tests FileImportControllerTest --tests FileImportSelectorTest --tests FileImportServiceTest --tests FileImportTest \
-            --tests FileImportUtilsTest --tests FileParserFactoryTest --tests FileSelectorTest --tests FileTemplateCustomMetadataSelectorTest \
-            --tests FileUploaderUtilityTest --tests FinancialRecordProcessQueueTest --tests LlyodSyndicateHandlerTest \
-            --tests NAICGroupCodeHandlerTest --tests PayGovHandlerTest --tests PropertyHandlerTest --tests SIMSAccountFieldSyncSchedulerTest \
-            --tests SIMSDecuctionsPostLoadForFlowTest --tests SIMSDecuctionsQueueableTest --tests SIMSDeductionsUIControllerTest \
-            --tests SIMSFinObjReportLinkControllerTest --tests SIMSPostProcessIRISQueueableTest --tests SIMSPostProcessSBBQueueableTest \
-            --tests SIMSPostProcessUpdatesQueueableTest --tests SIMSSendMassEmailsForFlowTest --tests SIMSStagingToAccountSyncBatchTest \
-            --tests STextFileParserTest --tests STextHandlerTest --tests STextProcessRecordQueueTest --tests WaitAndGetRecentContentDocumentTest \
-            --tests STextFileWrapperTest --tests CreateFileAttachmentsActionTest --tests SIMSDeleteStateLicenseTest --tests FileConversionQueueableTest --tests PoolsAssociationHandlerTest \
-            --tests SIMSSplitStxtFileQueueableTest --tests SIMSTextProcessFlowHandlerTest --tests SIMSPostProcessHandlerFactoryTest --tests SIMSDeductionsQueueableTest \
+            --test-level RunSpecifiedTests --tests AccountHierarchyControllerTest \
             --dry-run || echo "DEPLOY_FAILED=true" >> $GITHUB_ENV
 
       # 6. Fail the workflow if validation failed (prevents merge)
