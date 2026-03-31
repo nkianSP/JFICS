@@ -34,7 +34,7 @@ jobs:
             --client-id ${{ secrets.SALESFORCE_CLIENT_ID }} \
             --jwt-key-file server.key \
             --username ${{ secrets.SALESFORCE_USERNAME }} \
-            --instance-url https://onevoicecrm--full.sandbox.my.salesforce.com \
+            --instance-url ${{ secrets.SALESFORCE_INSTANCE_URL }} \
             --set-default
 
       # 5. Validate Deployment (Dry Run)
