@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>JFB_Allow_Bulk_Uploads__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>If checked, this will allow for bulk uploads for this specific citation code.</inlineHelpText>
+    <label>Allow Bulk Uploads?</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
