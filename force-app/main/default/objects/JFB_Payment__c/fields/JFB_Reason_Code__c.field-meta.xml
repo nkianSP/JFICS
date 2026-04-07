@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>JFB_Reason_Code__c</fullName>
+    <label>Reason Code</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Savings</fullName>
+                <default>false</default>
+                <label>Savings</label>
+            </value>
+            <value>
+                <fullName>Check - Not delivered</fullName>
+                <default>false</default>
+                <label>Check - Not delivered</label>
+            </value>
+            <value>
+                <fullName>Check - Stale Dated</fullName>
+                <default>false</default>
+                <label>Check - Stale Dated</label>
+            </value>
+            <value>
+                <fullName>Returned IPAC</fullName>
+                <default>false</default>
+                <label>Returned IPAC</label>
+            </value>
+            <value>
+                <fullName>Returned Fedwire</fullName>
+                <default>false</default>
+                <label>Returned Fedwire</label>
+            </value>
+            <value>
+                <fullName>Fraud</fullName>
+                <default>false</default>
+                <label>Fraud</label>
+            </value>
+            <value>
+                <fullName>Refund in Full</fullName>
+                <default>false</default>
+                <label>Refund in Full</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Returned ITS Payment</fullName>
+                <default>false</default>
+                <label>Returned ITS Payment</label>
+            </value>
+            <value>
+                <fullName>R01 - Insufficient Funds</fullName>
+                <default>false</default>
+                <label>R01 - Insufficient Funds</label>
+            </value>
+            <value>
+                <fullName>R02 - Account Closed</fullName>
+                <default>false</default>
+                <label>R02 - Account Closed</label>
+            </value>
+            <value>
+                <fullName>R03 - No Acct/Unable to Locate</fullName>
+                <default>false</default>
+                <label>R03 - No Acct/Unable to Locate</label>
+            </value>
+            <value>
+                <fullName>R04 - Invalid Acct Number</fullName>
+                <default>false</default>
+                <label>R04 - Invalid Acct Number</label>
+            </value>
+            <value>
+                <fullName>R05 - Unauthorized Consumer Debit using Corporate SEC Code</fullName>
+                <default>false</default>
+                <label>R05 - Unauthorized Consumer Debit using Corporate SEC Code</label>
+            </value>
+            <value>
+                <fullName>R06 - ODFI Requested Return</fullName>
+                <default>false</default>
+                <label>R06 - ODFI Requested Return</label>
+            </value>
+            <value>
+                <fullName>R07 - Customer Revoked Authorization</fullName>
+                <default>false</default>
+                <label>R07 - Customer Revoked Authorization</label>
+            </value>
+            <value>
+                <fullName>R08 - Payment Stopped</fullName>
+                <default>false</default>
+                <label>R08 - Payment Stopped</label>
+            </value>
+            <value>
+                <fullName>R09 - Uncollected Funds</fullName>
+                <default>false</default>
+                <label>R09 - Uncollected Funds</label>
+            </value>
+            <value>
+                <fullName>R10 - Originator not known and/or not authorized to Debit Receiver’s Account</fullName>
+                <default>false</default>
+                <label>R10 - Originator not known and/or not authorized to Debit Receiver’s Account</label>
+            </value>
+            <value>
+                <fullName>R11 - Customer advises not within Authorization Terms</fullName>
+                <default>false</default>
+                <label>R11 - Customer advises not within Authorization Terms</label>
+            </value>
+            <value>
+                <fullName>R12 - Account Sold to Another DFI</fullName>
+                <default>false</default>
+                <label>R12 - Account Sold to Another DFI</label>
+            </value>
+            <value>
+                <fullName>R13 - Invalid ACH Routing No.</fullName>
+                <default>false</default>
+                <label>R13 - Invalid ACH Routing No.</label>
+            </value>
+            <value>
+                <fullName>R14 - Representative Payee Deceased</fullName>
+                <default>false</default>
+                <label>R14 - Representative Payee Deceased</label>
+            </value>
+            <value>
+                <fullName>R15 - Beneficiary of Acct Deceased</fullName>
+                <default>false</default>
+                <label>R15 - Beneficiary of Acct Deceased</label>
+            </value>
+            <value>
+                <fullName>R16 - Acct Frozen</fullName>
+                <default>false</default>
+                <label>R16 - Acct Frozen/Returned per OFAC</label>
+            </value>
+            <value>
+                <fullName>R17 - File Record Edit Criteria/Susp Entry with Inv. Account No./Return of Improp.-Init. Rev.</fullName>
+                <default>false</default>
+                <label>R17 - File Record Edit Criteria/Susp Entry with Inv. Account No./Return of Improp.-Init. Rev.</label>
+            </value>
+            <value>
+                <fullName>R18 - Improper Effective Date</fullName>
+                <default>false</default>
+                <label>R18 - Improper Effective Date</label>
+            </value>
+            <value>
+                <fullName>R19 - Amount Field Error</fullName>
+                <default>false</default>
+                <label>R19 - Amount Field Error</label>
+            </value>
+            <value>
+                <fullName>R20 - Non-Transaction Acct</fullName>
+                <default>false</default>
+                <label>R20 - Non-Transaction Acct</label>
+            </value>
+            <value>
+                <fullName>R21 - Invalid Company ID</fullName>
+                <default>false</default>
+                <label>R21 - Invalid Company ID</label>
+            </value>
+            <value>
+                <fullName>R22 - Invalid Individual ID</fullName>
+                <default>false</default>
+                <label>R22 - Invalid Individual ID</label>
+            </value>
+            <value>
+                <fullName>R23 - Credit Entry Refused by Receiver</fullName>
+                <default>false</default>
+                <label>R23 - Credit Entry Refused by Receiver</label>
+            </value>
+            <value>
+                <fullName>R24 - Duplicate Entry</fullName>
+                <default>false</default>
+                <label>R24 - Duplicate Entry</label>
+            </value>
+            <value>
+                <fullName>R25 - Addenda Error</fullName>
+                <default>false</default>
+                <label>R25 - Addenda Error</label>
+            </value>
+            <value>
+                <fullName>R26 - Mandatory Field Error</fullName>
+                <default>false</default>
+                <label>R26 - Mandatory Field Error</label>
+            </value>
+            <value>
+                <fullName>R27 - Trace Number Error</fullName>
+                <default>false</default>
+                <label>R27 - Trace Number Error</label>
+            </value>
+            <value>
+                <fullName>R28 - Routing No. Check Digit Error</fullName>
+                <default>false</default>
+                <label>R28 - Routing No. Check Digit Error</label>
+            </value>
+            <value>
+                <fullName>R29</fullName>
+                <default>false</default>
+                <label>R29 - Corporate customer advises not authorized</label>
+            </value>
+            <value>
+                <fullName>R30 - RDFI not in Check Truncation Program</fullName>
+                <default>false</default>
+                <label>R30 - RDFI not in Check Truncation Program</label>
+            </value>
+            <value>
+                <fullName>R31 - Permissible Return (CCD and CTX only)</fullName>
+                <default>false</default>
+                <label>R31 - Permissible Return (CCD and CTX only)</label>
+            </value>
+            <value>
+                <fullName>R32 - RDFI Non-Settlement</fullName>
+                <default>false</default>
+                <label>R32 - RDFI Non-Settlement</label>
+            </value>
+            <value>
+                <fullName>R33 - Return of XCK</fullName>
+                <default>false</default>
+                <label>R33 - Return of XCK</label>
+            </value>
+            <value>
+                <fullName>R34 - Limited Participation DFI</fullName>
+                <default>false</default>
+                <label>R34 - Limited Participation DFI</label>
+            </value>
+            <value>
+                <fullName>R35 - Improper Debit</fullName>
+                <default>false</default>
+                <label>R35 - Improper Debit</label>
+            </value>
+            <value>
+                <fullName>R36 - Improper Credit</fullName>
+                <default>false</default>
+                <label>R36 - Improper Credit</label>
+            </value>
+            <value>
+                <fullName>R37 - Source Document Presented</fullName>
+                <default>false</default>
+                <label>R37 - Source Document Presented</label>
+            </value>
+            <value>
+                <fullName>R38 - Stop Payment on Source Document</fullName>
+                <default>false</default>
+                <label>R38 - Stop Payment on Source Document</label>
+            </value>
+            <value>
+                <fullName>R39 - Improper Source Document</fullName>
+                <default>false</default>
+                <label>R39 - Improper Source Document</label>
+            </value>
+            <value>
+                <fullName>R40 - Return of ENR</fullName>
+                <default>false</default>
+                <label>R40 - Return of ENR</label>
+            </value>
+            <value>
+                <fullName>R41 - Invalid Transaction Code</fullName>
+                <default>false</default>
+                <label>R41 - Invalid Transaction Code</label>
+            </value>
+            <value>
+                <fullName>R42 - Routing No./Check Digit Error</fullName>
+                <default>false</default>
+                <label>R42 - Routing No./Check Digit Error</label>
+            </value>
+            <value>
+                <fullName>R43 - Invalid DFI Account No..</fullName>
+                <default>false</default>
+                <label>R43 - Invalid DFI Account No..</label>
+            </value>
+            <value>
+                <fullName>R44 - Invalid Individual ID No.</fullName>
+                <default>false</default>
+                <label>R44 - Invalid Individual ID No.</label>
+            </value>
+            <value>
+                <fullName>R45 - Invalid Individual / Company Name</fullName>
+                <default>false</default>
+                <label>R45 - Invalid Individual / Company Name</label>
+            </value>
+            <value>
+                <fullName>R46 - Invalid Representative Payee Indicator</fullName>
+                <default>false</default>
+                <label>R46 - Invalid Representative Payee Indicator</label>
+            </value>
+            <value>
+                <fullName>R47 - Duplicate Enrollment</fullName>
+                <default>false</default>
+                <label>R47 - Duplicate Enrollment</label>
+            </value>
+            <value>
+                <fullName>R50 - State Law Affecting RCK Acceptance</fullName>
+                <default>false</default>
+                <label>R50 - State Law Affecting RCK Acceptance</label>
+            </value>
+            <value>
+                <fullName>R51 - Ineligible / Improper Item Related to RCK</fullName>
+                <default>false</default>
+                <label>R51 - Ineligible / Improper Item Related to RCK</label>
+            </value>
+            <value>
+                <fullName>R52 - Stop Payment on Item Related to RCK</fullName>
+                <default>false</default>
+                <label>R52 - Stop Payment on Item Related to RCK</label>
+            </value>
+            <value>
+                <fullName>R53 - Item and RCK Presented for Payment</fullName>
+                <default>false</default>
+                <label>R53 - Item and RCK Presented for Payment</label>
+            </value>
+            <value>
+                <fullName>R61 - Misrouted Return</fullName>
+                <default>false</default>
+                <label>R61 - Misrouted Return</label>
+            </value>
+            <value>
+                <fullName>R62 - Erroneous / Reversing Debit</fullName>
+                <default>false</default>
+                <label>R62 - Erroneous / Reversing Debit</label>
+            </value>
+            <value>
+                <fullName>R67 - Duplicate Return</fullName>
+                <default>false</default>
+                <label>R67 - Duplicate Return</label>
+            </value>
+            <value>
+                <fullName>R68 - Untimely Return</fullName>
+                <default>false</default>
+                <label>R68 - Untimely Return</label>
+            </value>
+            <value>
+                <fullName>R69 - Field Error</fullName>
+                <default>false</default>
+                <label>R69 - Field Error</label>
+            </value>
+            <value>
+                <fullName>R70 - Permissible Return Not Accepted / Not Requested by ODFI</fullName>
+                <default>false</default>
+                <label>R70 - Permissible Return Not Accepted / Not Requested by ODFI</label>
+            </value>
+            <value>
+                <fullName>R71 - Misrouted Dishonored Return</fullName>
+                <default>false</default>
+                <label>R71 - Misrouted Dishonored Return</label>
+            </value>
+            <value>
+                <fullName>R72 - Untimely Dishonored Return</fullName>
+                <default>false</default>
+                <label>R72 - Untimely Dishonored Return</label>
+            </value>
+            <value>
+                <fullName>R73 - Timely Original Return</fullName>
+                <default>false</default>
+                <label>R73 - Timely Original Return</label>
+            </value>
+            <value>
+                <fullName>R74 - Corrected Return</fullName>
+                <default>false</default>
+                <label>R74 - Corrected Return</label>
+            </value>
+            <value>
+                <fullName>R75 - Return Not Duplicate</fullName>
+                <default>false</default>
+                <label>R75 - Return Not Duplicate</label>
+            </value>
+            <value>
+                <fullName>R76 - No Errors Found</fullName>
+                <default>false</default>
+                <label>R76 - No Errors Found</label>
+            </value>
+            <value>
+                <fullName>R77 - Non-Acceptance of R62</fullName>
+                <default>false</default>
+                <label>R77 - Non-Acceptance of R62</label>
+            </value>
+            <value>
+                <fullName>R80 - IAT Coding Error</fullName>
+                <default>false</default>
+                <label>R80 - IAT Coding Error</label>
+            </value>
+            <value>
+                <fullName>R81 - Non-Participant in IAT Program</fullName>
+                <default>false</default>
+                <label>R81 - Non-Participant in IAT Program</label>
+            </value>
+            <value>
+                <fullName>R82 - Invalid Foreign RDFI Identification</fullName>
+                <default>false</default>
+                <label>R82 - Invalid Foreign RDFI Identification</label>
+            </value>
+            <value>
+                <fullName>R83 - Foreign RDFI Unable to Settle</fullName>
+                <default>false</default>
+                <label>R83 - Foreign RDFI Unable to Settle</label>
+            </value>
+            <value>
+                <fullName>R84 - Not Processed by Gateway</fullName>
+                <default>false</default>
+                <label>R84 - Not Processed by Gateway</label>
+            </value>
+            <value>
+                <fullName>R85 - Incorrectly Coded Outbound Int’l Payment</fullName>
+                <default>false</default>
+                <label>R85 - Incorrectly Coded Outbound Int’l Payment</label>
+            </value>
+            <value>
+                <fullName>Checking</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Checking</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
