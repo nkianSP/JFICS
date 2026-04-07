@@ -4,7 +4,8 @@ name: "JFICS Full Validation"
 on:
   pull_request:
     branches:
-      - UAT  # Only run when merging into UAT
+      - UAT  # Only run when merging into UAT and BCURPA
+      - BCURPA
     types:
       - opened
       - synchronize
