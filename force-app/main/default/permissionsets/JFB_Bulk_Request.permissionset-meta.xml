@@ -5,6 +5,21 @@
         <name>JFB_Bulk_Request</name>
     </customPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Case.JFB_Batch_Number__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Case.JFB_Bulk_Request__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Case.JFB_External_ID__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>JFB_Bulk_Request__c.JFB_Agency__c</field>
         <readable>true</readable>
@@ -41,4 +56,12 @@
         <viewAllFields>false</viewAllFields>
         <viewAllRecords>false</viewAllRecords>
     </objectPermissions>
+    <recordTypeVisibilities>
+        <recordType>Case.Judgment_Fund</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
+    <recordTypeVisibilities>
+        <recordType>Case.Judgment_Fund_Internal_New</recordType>
+        <visible>true</visible>
+    </recordTypeVisibilities>
 </PermissionSet>
