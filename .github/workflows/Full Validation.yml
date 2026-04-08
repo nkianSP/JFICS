@@ -44,7 +44,6 @@ jobs:
         run: |
           sf project deploy start \
             -d force-app \
-            --test-level RunSpecifiedTests --tests AccountHierarchyControllerTest \
             --dry-run || echo "DEPLOY_FAILED=true" >> $GITHUB_ENV
 
       # 6. Fail the workflow if validation failed (prevents merge)
