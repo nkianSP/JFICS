@@ -5,7 +5,7 @@
     <label>Claim</label>
     <referenceTo>Case</referenceTo>
     <relationshipLabel>FOIA and Congressional Inquiries</relationshipLabel>
-    <relationshipName>FOIA_and_Congressional_Inquiries</relationshipName>
+    <relationshipName>FOIA_and_Congressional_Inquiries2</relationshipName>
     <required>false</required>
     <trackHistory>false</trackHistory>
     <trackTrending>false</trackTrending>
