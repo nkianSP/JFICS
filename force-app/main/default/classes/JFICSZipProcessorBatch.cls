@@ -7,13 +7,88 @@ public class JFICSZipProcessorBatch implements Database.Batchable<SObject> {
     }
 
     public Database.QueryLocator start(Database.BatchableContext bc) {
-        return Database.getQueryLocator([Select Id,VersionData from ContentVersion where contentDocumentId IN:recordIds]); 
+        return Database.getQueryLocator([Select id,JFB_Batch_Number__c,Name, JFB_Agency__c,JFB_Office__c,
+                CreatedDate,JFB_Status__c from JFB_Bulk_Request__c where Id IN:recordIds]); 
     }
 
-    public void execute(Database.BatchableContext bc, List<ContentVersion> scope) {
-        for (ContentVersion cv : scope) {
-            processZipAndCreateFiles(cv.VersionData); 
-        }  
+    public static Map<Id, List<ContentVersion>> getLinkedEntityToContentVersions(Set<Id> linkedEntityIds) {
+        Map<Id, List<ContentVersion>> resultMap = new Map<Id, List<ContentVersion>>();
+
+        List<ContentDocumentLink> cdlList = [
+            SELECT LinkedEntityId, ContentDocumentId
+            FROM ContentDocumentLink
+            WHERE LinkedEntityId IN :linkedEntityIds
+        ];
+
+        if (cdlList.isEmpty()) {
+            return resultMap; // No links found
+        }
+
+        Set<Id> contentDocIds = new Set<Id>();
+        for (ContentDocumentLink cdl : cdlList) {
+            contentDocIds.add(cdl.ContentDocumentId);
+        }
+
+        List<ContentVersion> cvList = [
+            SELECT Id, Title, VersionData, ContentDocumentId
+            FROM ContentVersion
+            WHERE ContentDocumentId IN :contentDocIds
+            AND IsLatest = true
+        ];
+
+       
+        Map<Id, List<ContentVersion>> docToVersions = new Map<Id, List<ContentVersion>>();
+        for (ContentVersion cv : cvList) {
+            if (!docToVersions.containsKey(cv.ContentDocumentId)) {
+                docToVersions.put(cv.ContentDocumentId, new List<ContentVersion>());
+            }
+            docToVersions.get(cv.ContentDocumentId).add(cv);
+        }
+
+       
+        for (ContentDocumentLink cdl : cdlList) {
+            if (!resultMap.containsKey(cdl.LinkedEntityId)) {
+                resultMap.put(cdl.LinkedEntityId, new List<ContentVersion>());
+            }
+            if (docToVersions.containsKey(cdl.ContentDocumentId)) {
+                resultMap.get(cdl.LinkedEntityId).addAll(docToVersions.get(cdl.ContentDocumentId));
+            }
+        }
+
+        return resultMap;
+    }
+    
+    public void execute(Database.BatchableContext bc, List<JFB_Bulk_Request__c> scope) {
+        Map<Id, JFB_Bulk_Request__c> brIds = new Map<Id, JFB_Bulk_Request__c>();
+        
+        for (JFB_Bulk_Request__c br : scope) {
+           brIds.put(br.id,br);
+        } 
+
+        Map<Id, List<ContentVersion>> filesMap = getLinkedEntityToContentVersions(brIds.keySet());
+        
+        for (Id recId : filesMap.keySet()) {
+            for (ContentVersion cv : filesMap.get(recId)) {
+                System.debug(' - File: ' + cv.Title + 'proccessing');
+                 processZipAndCreateFiles(brIds.get(recId), cv);  
+            }
+
+            List<ContentDocumentLink> cdls = [SELECT ContentDocumentId, LinkedEntityId 
+                    FROM ContentDocumentLink 
+                    WHERE LinkedEntityId = :recId];
+            Set<Id> contentDocIds = new Set<Id>();
+            for (ContentDocumentLink cdl : cdls) {
+                contentDocIds.add(cdl.ContentDocumentId);
+            }
+           
+            List<ContentVersion> jsonContentVersions = [
+                SELECT Id, Title, VersionData, CreatedDate, FileType, ContentDocumentId
+                FROM ContentVersion
+                WHERE FileType='JSON' AND ContentDocumentId IN :contentDocIds];
+            
+            //process JSON
+             System.enqueueJob(new JFICSProcessZipandCreateFilesQueue(jsonContentVersions)); 
+        }
                   
     }
 
@@ -21,11 +96,10 @@ public class JFICSZipProcessorBatch implements Database.Batchable<SObject> {
           System.debug('All ZIP files processed.');
     }
     
-    public void processZipAndCreateFiles(Blob zipBlob) {
-        JFB_Bulk_Request__c br = new JFB_Bulk_Request__c(JFB_Status__c='New', JFB_Description__c='Created from Batch - NK');
-        insert br;
+    public void processZipAndCreateFiles(JFB_Bulk_Request__c br, ContentVersion zipFile) {
+        List<String> jsonFilescontent = new List<String>();
         try {
-            Compression.ZipReader zipReader = new Compression.ZipReader(zipBlob);
+            Compression.ZipReader zipReader = new Compression.ZipReader(zipFile.VersionData);
             List<ContentVersion> filesToInsert = new List<ContentVersion>();
             List<Id> fileInsertedIds = new List<Id>();
 
@@ -40,22 +114,15 @@ public class JFICSZipProcessorBatch implements Database.Batchable<SObject> {
                         fileName.toLowerCase().endsWith('.json'))) {
                     Blob fileData = zipReader.extract(entry);
                     
-                    //if (fileName.toLowerCase().endsWith('.pdf')) {
-                        ContentVersion cv = new ContentVersion();
-                        cv.Title = fileName.contains('.') ? fileName.substring(0, fileName.lastIndexOf('.')) : fileName;
-                        cv.PathOnClient = fileName;
-                        cv.VersionData = fileData;
-                        filesToInsert.add(cv);
-                   // } else if (fileName.toLowerCase().endsWith('.json')) {
-                       // System.enqueueJob(new JFICSProcessZipandCreateFilesQueue(fileData.toString())); 
-                    //    parseNestedJSON(fileData.toString());
-                 //  }
-
+                   ContentVersion cv = new ContentVersion();
+                    cv.Title = fileName.contains('.') ? fileName.substring(0, fileName.lastIndexOf('.')) : fileName;
+                    cv.PathOnClient = fileName;
+                    cv.VersionData = fileData;
+                    filesToInsert.add(cv);
                      fileData = null;
                 }
             }
 
-            zipBlob = null;
             zipReader = null;
 
             if (!filesToInsert.isEmpty()) {
@@ -85,7 +152,8 @@ public class JFICSZipProcessorBatch implements Database.Batchable<SObject> {
             }
             newFiles =null;
             insert cdLinkList;
-             br.JFB_Status__c ='Succeed';
+
+            // br.JFB_Status__c ='Succeed';
            
         } catch (Exception e) {
             br.JFB_Status__c ='Failed';
