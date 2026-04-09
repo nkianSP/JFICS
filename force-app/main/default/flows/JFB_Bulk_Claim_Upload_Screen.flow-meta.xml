@@ -1,5 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>GetAgencyandOffice</name>
+        <label>GetAgencyandOffice</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>JFICSAccountContactRelationSimple</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Update_Status_to_Received</targetReference>
+        </connector>
+        <flowTransactionModel>Automatic</flowTransactionModel>
+        <inputParameters>
+            <name>ignored</name>
+        </inputParameters>
+        <nameSegment>JFICSAccountContactRelationSimple</nameSegment>
+        <offset>0</offset>
+        <outputParameters>
+            <assignToReference>varAgencyText</assignToReference>
+            <name>agencyId</name>
+        </outputParameters>
+        <outputParameters>
+            <assignToReference>varOfficeText</assignToReference>
+            <name>officeId</name>
+        </outputParameters>
+    </actionCalls>
+    <actionCalls>
+        <name>Redirect</name>
+        <label>Redirect</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>c:redirectAction</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>url</name>
+            <value>
+                <elementReference>URL</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:redirectAction</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
     <apiVersion>66.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <customProperties>
@@ -8,7 +51,22 @@
             <stringValue>{&quot;location&quot;:&quot;top&quot;,&quot;type&quot;:&quot;simple&quot;}</stringValue>
         </value>
     </customProperties>
+    <description>With new file upload component</description>
     <environments>Default</environments>
+    <formulas>
+        <name>URL</name>
+        <dataType>String</dataType>
+        <expression>
+SUBSTITUTE(
+  LEFT( {!$Api.Partner_Server_URL_650},
+       FIND(&apos;/services&apos;, {!$Api.Partner_Server_URL_650})
+  ),
+  &apos;my.salesforce.com&apos;,
+  &apos;my.site.com&apos;
+)
+&amp; &apos;/s/jfb-bulk-request/&apos;
+&amp; {!Create_Bulk_Request.Id}</expression>
+    </formulas>
     <interviewLabel>JFB - Bulk Claim Upload Screen Flow {!$Flow.CurrentDateTime}</interviewLabel>
     <label>JFB - Bulk Claim Upload Screen</label>
     <processMetadataValues>
@@ -59,7 +117,7 @@
         <inputAssignments>
             <field>JFB_Status__c</field>
             <value>
-                <stringValue>Received</stringValue>
+                <stringValue>New</stringValue>
             </value>
         </inputAssignments>
         <object>JFB_Bulk_Request__c</object>
@@ -107,6 +165,42 @@
         <object>User</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordLookups>
+    <recordUpdates>
+        <name>Update_Status_to_Received</name>
+        <label>Update Status to Received</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Redirect</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Create_Bulk_Request.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>JFB_Agency__c</field>
+            <value>
+                <elementReference>varAgencyText</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>JFB_Office__c</field>
+            <value>
+                <elementReference>varOfficeText</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>JFB_Status__c</field>
+            <value>
+                <stringValue>Received</stringValue>
+            </value>
+        </inputAssignments>
+        <object>JFB_Bulk_Request__c</object>
+    </recordUpdates>
     <runInMode>SystemModeWithoutSharing</runInMode>
     <screens>
         <name>FirstScreen</name>
@@ -178,31 +272,13 @@
             <targetReference>Submitted</targetReference>
         </connector>
         <fields>
-            <name>FileUpload</name>
-            <extensionName>forceContent:fileUpload</extensionName>
+            <name>fileUploadWithList</name>
+            <extensionName>c:fileUploadWithList</extensionName>
             <fieldType>ComponentInstance</fieldType>
             <inputParameters>
-                <name>multiple</name>
+                <name>allowMultiple</name>
                 <value>
                     <booleanValue>true</booleanValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>accept</name>
-                <value>
-                    <stringValue>.zip</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>label</name>
-                <value>
-                    <stringValue>Upload Files</stringValue>
-                </value>
-            </inputParameters>
-            <inputParameters>
-                <name>contentDocIds</name>
-                <value>
-                    <elementReference>ContentDocumentIds</elementReference>
                 </value>
             </inputParameters>
             <inputParameters>
@@ -267,6 +343,9 @@
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
+        <connector>
+            <targetReference>GetAgencyandOffice</targetReference>
+        </connector>
         <fields>
             <name>Success</name>
             <fieldText>&lt;p&gt;Your files have been uploaded.&lt;/p&gt;</fieldText>
@@ -295,6 +374,43 @@
         <name>ContentDocumentIds</name>
         <dataType>String</dataType>
         <isCollection>true</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>RedirectURL</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>VarAgency</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>varAgencyText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>varOffice</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>varOfficeText</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
         <isInput>true</isInput>
         <isOutput>true</isOutput>
     </variables>

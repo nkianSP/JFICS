@@ -1,0 +1,39 @@
+<template>
+    <lightning-card title={label} icon-name="standard:file">
+        <div class="slds-p-around_medium">
+            <lightning-file-upload
+                label={label}
+                name="fileUploader"
+                accept={acceptedFormats}
+                record-id={recordId}
+                onuploadfinished={handleUploadFinished}
+                multiple={allowMultiple}>
+            </lightning-file-upload>
+
+            <template lwc:if={hasFiles}>
+                <div class="slds-m-top_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">Uploaded Files:</h3>
+                    <ul class="slds-has-dividers_around-space">
+                        <template for:each={files} for:item="file">
+                            <li key={file.documentId} class="slds-item slds-grid slds-grid_vertical-align-center">
+                                <div class="slds-col">
+                                    <a href={file.url} target="_blank">{file.name}</a>
+                                </div>
+                                <div class="slds-col_bump-left">
+                                    <lightning-button-icon 
+                                        icon-name="utility:delete" 
+                                        variant="error" 
+                                        alternative-text="Delete" 
+                                        title="Delete"
+                                        data-id={file.documentId}
+                                        onclick={handleDelete}>
+                                    </lightning-button-icon>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>
