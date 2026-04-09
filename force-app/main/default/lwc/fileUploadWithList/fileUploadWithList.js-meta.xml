@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://sforce.com">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="recordId" type="String" label="Record ID" role="inputOnly"/>
+            <property name="label" type="String" label="Component Label" role="inputOnly"/>
+            <property name="allowMultiple" type="Boolean" label="Allow Multiple" role="inputOnly"/>
+            <property name="uploadedFileIds" type="String[]" label="Uploaded File IDs" role="outputOnly"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

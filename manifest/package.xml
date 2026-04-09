@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
-
 	<types>
-		<members>*</members>
+		<members>JFICSAccountContactRelationSimple</members>
+		<members>JFICSAccountContactRelationSimpleTest</members>
 		<name>ApexClass</name>
+	</types>
+	<types>
+		<members>JFB_Bulk_Request__c.JFB_Status__c</members>
+		<name>CustomField</name>
+	</types>
+	<types>
+		<members>JFB_Bulk_Claim_Upload_Screen</members>
+		<name>Flow</name>
 	</types>
 	<version>66.0</version>
 </Package>

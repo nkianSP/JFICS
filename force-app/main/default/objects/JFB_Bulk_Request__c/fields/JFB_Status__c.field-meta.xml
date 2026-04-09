@@ -30,6 +30,11 @@
                 <default>false</default>
                 <label>Failed</label>
             </value>
+            <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <label>New</label>
+            </value>
         </valueSetDefinition>
     </valueSet>
 </CustomField>
