@@ -1,17 +1,33 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
 	<types>
-		<members>JFICSAccountContactRelationSimple</members>
-		<members>JFICSAccountContactRelationSimpleTest</members>
+		<members>JFICSBulkRequestResponseWrapper</members>
+		<members>JFICSBulkRequestStatusController</members>
+		<members>JFICSClaimWrapper</members>
+		<members>JFICSProcessZipandCreateFilesQueue</members>
+		<members>JFICSZipProcessorBatch</members>
+		<members>JFICSZipProcessorBatch</members>
+		<members>JFICSTemplateCustomMetadataSelector</members>
+		<members>TemplateDefinitionWrapper</members>
 		<name>ApexClass</name>
 	</types>
 	<types>
-		<members>JFB_Bulk_Request__c.JFB_Status__c</members>
+		<members>JFICS_Bulk_Load_Parameter__mdt.Column_Id__c</members>
+		<members>JFICS_Bulk_Load_Parameter__mdt.Data_Type__c</members>
+		<members>JFICS_Bulk_Load_Parameter__mdt.Default_Value__c</members>
+		<members>JFICS_Bulk_Load_Parameter__mdt.Parameter_Name__c</members>
+		<members>JFICS_Bulk_Load_Parameter__mdt.Parent_Name__c</members>
+		<members>JFICS_Bulk_Load_Parameter__mdt.Salesforce_Field_API_Name__c</members>
+		<members>JFICS_Bulk_Load_Parameter__mdt.Salesforce_Object_API_Name__c</members>
+		<members>JFICS_Bulk_Load_Template__mdt.Description__c</members>
+		<members>JFICS_Bulk_Load_Template__mdt.File_Format__c</members>
 		<name>CustomField</name>
 	</types>
 	<types>
-		<members>JFB_Bulk_Claim_Upload_Screen</members>
-		<name>Flow</name>
+		<members>JFICS_Bulk_Load_Parameter__mdt</members>
+		<members>JFICS_Bulk_Load_Template__mdt</members>
+		<name>CustomObject</name>
 	</types>
+	
 	<version>66.0</version>
 </Package>
