@@ -11,29 +11,29 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
+                <fullName>New</fullName>
+                <default>false</default>
+                <label>New</label>
+            </value>
+            <value>
+                <fullName>Submitted</fullName>
+                <default>false</default>
+                <label>Submitted</label>
+            </value>
+            <value>
                 <fullName>In Progress</fullName>
                 <default>false</default>
                 <label>In Progress</label>
             </value>
             <value>
-                <fullName>Received</fullName>
+                <fullName>Processed</fullName>
                 <default>false</default>
-                <label>Received</label>
+                <label>Processed</label>
             </value>
             <value>
-                <fullName>Succeed</fullName>
+                <fullName>Cancelled</fullName>
                 <default>false</default>
-                <label>Succeed</label>
-            </value>
-            <value>
-                <fullName>Failed</fullName>
-                <default>false</default>
-                <label>Failed</label>
-            </value>
-            <value>
-                <fullName>New</fullName>
-                <default>false</default>
-                <label>New</label>
+                <label>Cancelled</label>
             </value>
         </valueSetDefinition>
     </valueSet>
