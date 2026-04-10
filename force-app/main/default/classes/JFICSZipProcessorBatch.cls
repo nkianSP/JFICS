@@ -156,7 +156,7 @@ public class JFICSZipProcessorBatch implements Database.Batchable<SObject> {
             // br.JFB_Status__c ='Succeed';
            
         } catch (Exception e) {
-            br.JFB_Status__c ='Failed';
+           // br.JFB_Status__c ='Failed';
             System.debug('Error processing ZIP: ' + e.getMessage());
         }
 
