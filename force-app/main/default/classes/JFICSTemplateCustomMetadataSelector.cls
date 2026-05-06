@@ -5,30 +5,37 @@ public class JFICSTemplateCustomMetadataSelector {
      * @param templateName Name of the template
      * @return JFICS_Bulk_Load_Template__mdt record
      */
-    public static JFICS_Bulk_Load_Template__mdt getFileTemplate(String templateName) {
-        return JFICS_Bulk_Load_Template__mdt.getInstance(templateName);
+    public static JFICS_Bulk_Load_Template__mdt getFileTemplate(String templateId) {
+        return JFICS_Bulk_Load_Template__mdt.getInstance(templateId);
+    }
+
+    
+     /**
+     * Get All Templates with all thier params
+     * @return All parameters 
+     */
+    public static Map<String,JFICS_Bulk_Load_Parameter__mdt> getParams() {
+       return JFICS_Bulk_Load_Parameter__mdt.getAll();
     }
 
 
     /**
-     * Get Templates with all columns
-     * @return Map Templates with all columns
+     * Get list of all params for given template
+     * @return Map selected Template with all params, 
+     * Map key is source Object
      */
 
-    public static Map<String,List<JFICS_Bulk_Load_Parameter__mdt>> getColumns() {
+    public static List<JFICS_Bulk_Load_Parameter__mdt> getParams(String templateId) {
 
-        Map<String,List<JFICS_Bulk_Load_Parameter__mdt>> paramMap = new Map<String,List<JFICS_Bulk_Load_Parameter__mdt>>();
         Map<String,JFICS_Bulk_Load_Parameter__mdt> allParams=  JFICS_Bulk_Load_Parameter__mdt.getAll();
-
-        for (JFICS_Bulk_Load_Parameter__mdt param:allParams.values()) {
-            if (paramMap.containsKey(param.Parent_Name__c)) {
-                paramMap.get(param.Parent_Name__c).add(param);
-            } else {
-                paramMap.put(param.Parent_Name__c,new List<JFICS_Bulk_Load_Parameter__mdt>{param});
-            }
+        List<JFICS_Bulk_Load_Parameter__mdt> paramList = new List<JFICS_Bulk_Load_Parameter__mdt>();
+       
+        for (String key : allParams.keySet()) {
+            paramList.add(allParams.get(key));
         }
-     
-        return paramMap;
+      
+        system.debug('paramList: '+paramList);
+        return paramList;
     
     }
 
